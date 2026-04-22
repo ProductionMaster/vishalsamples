@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRON PARADISE GYM | Premium Fitness Suchitra</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Montserrat:wght@300;500;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-gold: #ffcc00;    
+            --dark-carbon: #0d0d0d;
+            --light-gray: #e0e0e0;
+            --accent-green: #25d366;
+            --shadow: 0 10px 30px rgba(0,0,0,0.7);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { 
+            background-color: #050505; 
+            color: var(--light-gray); 
+            font-family: 'Montserrat', sans-serif; 
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 { font-family: 'Big Shoulders Display', sans-serif; text-transform: uppercase; letter-spacing: 2px; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* NAVIGATION */
+        nav { 
+            padding: 20px 0; 
+            background: rgba(0,0,0,0.95); 
+            position: fixed; 
+            width: 100%; 
+            top: 0; 
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary-gold);
+        }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 2.2rem; color: var(--white); text-decoration: none; font-weight: 900; }
+        .logo span { color: var(--primary-gold); }
+
+        /* HERO SECTION */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.9)), 
+                        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            text-align: left;
+        }
+        .hero h1 { font-size: clamp(4rem, 12vw, 7rem); line-height: 0.9; color: #fff; margin-bottom: 15px; }
+        .hero h1 mark { background: var(--primary-gold); color: #000; padding: 0 10px; }
+        .hero p { max-width: 600px; font-size: 1.2rem; margin-bottom: 30px; border-left: 4px solid var(--primary-gold); padding-left: 20px; }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            font-weight: 800;
+            text-decoration: none;
+            text-transform: uppercase;
+            border-radius: 0;
+            transition: 0.3s;
+        }
+        .btn-gold { background: var(--primary-gold); color: #000; margin-right: 15px; }
+        .btn-gold:hover { background: #fff; transform: translateY(-3px); }
+        .btn-wa { background: var(--accent-green); color: #fff; }
+
+        /* SERVICES SECTION */
+        .section { padding: 100px 0; }
+        .section-title { font-size: 4rem; text-align: center; margin-bottom: 60px; }
+        .section-title span { color: var(--primary-gold); }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .service-card {
+            background: #111;
+            padding: 40px;
+            border-bottom: 5px solid #222;
+            transition: 0.3s;
+        }
+        .service-card:hover { border-color: var(--primary-gold); background: #1a1a1a; }
+        .service-card h3 { font-size: 2rem; margin-bottom: 10px; color: var(--primary-gold); }
+
+        /* --- MAP SECTION (Your Requested Style) --- */
+        .location-area { background: var(--dark-carbon); padding: 100px 0; }
+        
+        .map-flex-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 50px;
+        }
+
+        /* Responsive wrapper for your specific map code */
+        .map-responsive-wrapper {
+            max-width: 100%;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 2px solid #333;
+        }
+
+        .mapouter {
+            position: relative;
+            text-align: right;
+            height: 560px;
+            width: 820px;
+            max-width: 100%; /* Ensures it doesn't break mobile */
+        }
+        .gmap_canvas {
+            overflow: hidden;
+            background: none !important;
+            height: 560px;
+            width: 820px;
+            max-width: 100%;
+        }
+        .gmap_canvas iframe {
+            width: 100%; 
+            /* Optional: Add grayscale for unique look, remove if you want standard colors */
+            filter: grayscale(1) invert(90%) contrast(90%); 
+        }
+
+        .contact-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            width: 100%;
+            text-align: center;
+        }
+        .detail-item h4 { color: var(--primary-gold); font-size: 1.5rem; margin-bottom: 10px; }
+
+        /* FOOTER */
+        footer { padding: 40px 0; text-align: center; background: #000; font-size: 0.8rem; letter-spacing: 2px; color: #555; }
+
+        /* MOBILE BOTTOM BAR */
+        .mobile-bar {
+            position: fixed; bottom: 0; width: 100%; display: none;
+            grid-template-columns: 1fr 1fr; z-index: 1000;
+        }
+
+        @media (max-width: 850px) {
+            .mapouter, .gmap_canvas, .gmap_canvas iframe { height: 400px; width: 100% !important; }
+            .hero { text-align: center; }
+            .hero p { border: none; padding: 0; margin: 0 auto 30px; }
+            .mobile-bar { display: grid; }
+            .section { padding: 60px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-content">
+            <a href="#" class="logo">IRON<span>PARADISE</span></a>
+            <a href="tel:08328211152" class="btn-gold btn" style="padding: 10px 20px;">JOIN NOW</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="container">
+            <h1 style="color: var(--primary-gold);">BUILD YOUR</h1>
+            <h1><mark>LEGACY</mark> HERE.</h1>
+            <p>Welcome to Suchitra's premier fitness destination. Over 180+ athletes transformed. High-intensity training, expert coaches, and the best equipment in the city.</p>
+            <div>
+                <a href="#map" class="btn btn-gold">Find Us</a>
+                <a href="https://wa.me/918328211152" class="btn btn-wa">WhatsApp</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- STATS -->
+    <section style="background: var(--primary-gold); color: #000; padding: 30px 0;">
+        <div class="container">
+            <div style="display: flex; justify-content: space-around; flex-wrap: wrap; font-weight: 800; text-align: center;">
+                <div><h2 style="font-size: 3rem;">4.9★</h2><p>GOOGLE RATING</p></div>
+                <div><h2 style="font-size: 3rem;">188+</h2><p>REVIEWS</p></div>
+                <div><h2 style="font-size: 3rem;">12+</h2><p>PROGRAMS</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">THE <span>PARADISE</span> PROGRAMS</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>CROSSFIT</h3>
+                    <p>Functional movements performed at high intensity to build real-world strength.</p>
+                </div>
+                <div class="service-card">
+                    <h3>KICKBOXING</h3>
+                    <p>Combine cardio with combat skills in our high-energy striking classes.</p>
+                </div>
+                <div class="service-card">
+                    <h3>ZUMBA/DANCE</h3>
+                    <p>Weight loss meets fun. Burn up to 800 calories in a single session.</p>
+                </div>
+                <div class="service-card">
+                    <h3>MMA/YOGA</h3>
+                    <p>From core-shredding combat to mind-balancing flexibility sessions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAP SECTION -->
+    <section class="location-area" id="map">
+        <div class="container">
+            <div class="map-flex-container">
+                <div class="text-center">
+                    <h2 class="section-title" style="margin-bottom: 20px;">VISIT <span>US</span></h2>
+                    <p>4th Floor, Suchitra Road, Hyderabad</p>
+                </div>
+
+                <!-- YOUR REQUESTED MAP EMBED -->
+                <div class="map-responsive-wrapper">
+                    <div class="mapouter">
+                        <div class="gmap_canvas">
+                            <iframe width="820" height="560" id="gmap_canvas" src="https://maps.google.com/maps?q=Iron+Paradise+GYM&t=&z=13&ie=UTF8&iwloc=&output=embed" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-details">
+                    <div class="detail-item">
+                        <h4>LOCATION</h4>
+                        <p>Beside THE JUICE BAR, above Dental hospital, Suchitra, Jeedimetla, Hyderabad 500067</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>HOURS</h4>
+                        <p>Mon - Sat: 5:00 AM - 9:30 PM<br>Sunday: 6:00 AM - 11:00 AM</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>CONTACT</h4>
+                        <p>+91 83282 11152<br><a href="https://www.instagram.com/iron_paradisee_gym/" target="_blank">Instagram</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; <span id="year"></span> IRON PARADISE GYM | NOT FOR COMMERCIAL USE</p>
+        </div>
+    </footer>
+
+    <!-- MOBILE CTA -->
+    <div class="mobile-bar">
+        <a href="tel:08328211152" class="btn btn-gold" style="text-align: center;">CALL NOW</a>
+        <a href="https://wa.me/918328211152" class="btn btn-wa" style="text-align: center;">WHATSAPP</a>
+    </div>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+
+</body>
+</html>
